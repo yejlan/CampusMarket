@@ -1,0 +1,24 @@
+server:
+  address: ${MARKET_HOST:127.0.0.1}
+  port: ${MARKET_PORT:8090}
+spring:
+  datasource:
+    url: ${MARKET_DB_URL:jdbc:mysql://127.0.0.1:3306/campus_market?connectionTimeZone=UTC&forceConnectionTimeZoneToSession=true}
+    username: ${MARKET_DB_USER:root}
+    password: ${MARKET_DB_PASSWORD:}
+  servlet:
+    multipart:
+      max-file-size: 5MB
+      max-request-size: 12MB
+  mvc:
+    throw-exception-if-no-handler-found: true
+  web:
+    resources:
+      add-mappings: false
+mybatis-plus:
+  configuration:
+    map-underscore-to-camel-case: true
+market:
+  uploads: ${MARKET_UPLOAD_DIR:uploads}
+  admin-password: ${MARKET_ADMIN_PASSWORD:}
+  sweep-ms: ${MARKET_SWEEP_MS:60000}
